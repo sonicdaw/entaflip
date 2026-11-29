@@ -185,11 +185,12 @@ section { padding: 48px 0; }
 /* ---------- メディア掲載(コンパクト) ---------- */
 .media-strip { margin: 0 0 40px; }
 .media-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.95em; }
-.media-list li { display: flex; align-items: baseline; gap: 8px; color: var(--ink-soft); }
+.media-list a { display: flex; align-items: baseline; gap: 8px; color: var(--ink-soft); text-decoration: none; }
 .media-year { color: var(--accent); font-weight: 700; }
 .media-work { color: var(--ink); font-weight: 500; }
-.media-list a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line); }
-.media-list a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.media-src { border-bottom: 1px solid var(--line); }
+.media-list a:hover, .media-list a:hover .media-work { color: var(--accent); }
+.media-list a:hover .media-src { border-bottom-color: var(--accent); }
 
 /* What's New の過去分(折りたたみ) */
 .wn-more { margin-top: 10px; background: transparent; border: none; font-size: 1em; }
@@ -403,8 +404,7 @@ footer {
   .wn-more > summary { font-size: 1em; padding: 12px 4px; }
   .media-strip .sec-head { margin-bottom: 18px; }
   .media-list { font-size: 1em; gap: 16px; }
-  .media-list li { flex-direction: column; gap: 2px; }
-  .media-list a { word-break: break-all; }
+  .media-list a { flex-direction: column; gap: 2px; }
   .era .decade { font-size: 1.8em; }
   .sec-head h2 { font-size: 1.5em; }
 }
@@ -445,9 +445,10 @@ footer {
         <h2 class="en">MEDIA</h2><span class="jp">メディア掲載</span><span class="sec-bar"></span>
       </div>
       <ul class="media-list">
-        <li><span class="media-year">2025</span><span><span class="media-work">「LANDNAX 1989 ＆ 202x」</span> 東京ゲームダンジョン (<a href="https://www.4gamer.net/games/991/G999110/20251120047/" target="_blank">4Gamer</a>)</span></li>
-        <li><span class="media-year">2024</span><span><span class="media-work">「Mirror Of Terror」</span> 東京ゲームショウ2024 Selected Indie 80 (<a href="https://www.4gamer.net/games/842/G084230/20240929022/" target="_blank">4Gamer</a>)</span></li>
-        <li><span class="media-year">2022</span><span><span class="media-work">「エレベーターの気持ちになるゲーム」</span> 東京ゲームショウ インディーゲーム選考出展 (<a href="https://www.famitsu.com/news/202209/16276355.html" target="_blank">ファミ通</a>)</span></li>
+        <li><a href="https://gamemakers.jp/article/2026_11_13_150640/" target="_blank"><span class="media-year">2026</span><span><span class="media-work">「LANDNAX 202x」</span> デジゲー博2026 (<span class="media-src">ゲームメーカーズ</span>)</span></a></li>
+        <li><a href="https://www.4gamer.net/games/991/G999110/20251120047/" target="_blank"><span class="media-year">2025</span><span><span class="media-work">「LANDNAX 1989 ＆ 202x」</span> 東京ゲームダンジョン (<span class="media-src">4Gamer</span>)</span></a></li>
+        <li><a href="https://www.4gamer.net/games/842/G084230/20240929022/" target="_blank"><span class="media-year">2024</span><span><span class="media-work">「Mirror Of Terror」</span> 東京ゲームショウ2024 Selected Indie 80 (<span class="media-src">4Gamer</span>)</span></a></li>
+        <li><a href="https://www.famitsu.com/news/202209/16276355.html" target="_blank"><span class="media-year">2022</span><span><span class="media-work">「エレベーターの気持ちになるゲーム」</span> 東京ゲームショウ インディーゲーム選考出展 (<span class="media-src">ファミ通</span>)</span></a></li>
       </ul>
     </div>
 
@@ -456,13 +457,20 @@ footer {
     </div>
     <ul class="wn-list">
       <li class="wn-item">
+        <span class="wn-date">2027年2月20日</span>
+        <span class="wn-title"><a href="https://tokyogamedungeon.com/" target="_blank">東京ゲームダンジョン 15</a></span>
+        <span class="wn-note">出展予定</span>
+      </li>
+      <li class="wn-item">
         <span class="wn-date">2026年11月8日</span>
-        <span class="wn-title"><a href="https://digigame-expo.org/" target="_blank">デジゲー博</a></span>
-        <span class="wn-note">LANDNAX 1989 &amp; 202x を出展予定</span>
+        <span class="wn-title"><a href="https://digigame-expo.org/" target="_blank">デジゲー博</a>
+        <a class="wn-x" href="https://x.com/sonicdaw/status/2119396850960892343" target="_blank">X</a></span>
+        <span class="wn-note">LANDNAX 1989 &amp; 202x を出展</span>
       </li>
       <li class="wn-item">
         <span class="wn-date">2026年11月3日</span>
-        <span class="wn-title"><a href="https://www.404shibuya.tokyo/event/sgc_003/#creator-05" target="_blank">SHIBUYA GAME CROSS</a> (404 Not Found 渋谷サクラステージ4F)</span>
+        <span class="wn-title"><a href="https://www.404shibuya.tokyo/event/sgc_003/#creator-05" target="_blank">SHIBUYA GAME CROSS</a> (404 Not Found 渋谷サクラステージ4F)
+        <a class="wn-x" href="https://x.com/sonicdaw/status/2117609808627150897" target="_blank">X</a></span>
         <span class="wn-note">Mirror Of Terror 一人モードを出展</span>
       </li>
       <li class="wn-item">
@@ -654,7 +662,7 @@ footer {
             2026年3月20日〜21日 <a href="https://indiegamessummit.tokyo/" target="_blank">東京インディーゲームサミット</a> (高円寺イマジナス) (<a href="https://x.com/sonicdaw/status/2034837068866883641" target="_blank">X</a>)<br>
             2026年4月8日〜10日 JAPAN IT WEEK (ビッグサイト東棟)<br>
             <span class="note">株式会社 エフケイシステム様ブースにて出展 (最終日午後以外はデモモード)</span><br>
-            2026年11月3日 <a href="https://www.404shibuya.tokyo/event/sgc_003/#creator-05" target="_blank">SHIBUYA GAME CROSS</a> (404 Not Found 渋谷サクラステージ4F) 一人モード出展<br><br>
+            2026年11月3日 <a href="https://www.404shibuya.tokyo/event/sgc_003/#creator-05" target="_blank">SHIBUYA GAME CROSS</a> (404 Not Found 渋谷サクラステージ4F) 一人モード出展 (<a href="https://x.com/sonicdaw/status/2117609808627150897" target="_blank">X</a>)<br><br>
             <strong>Special Thanks</strong><br>
             • <a href="https://musvi.jp/" target="_blank">MUSVI Corporation</a> (Device &amp; Movie Recording)<br>
             • <a href="https://www.solar-pole.jp/" target="_blank">株式会社YAK-OH</a> (Solar-Pole)
@@ -748,7 +756,7 @@ footer {
             2025年2月16日 <a href="https://tokyogamedungeon.com/" target="_blank">東京ゲームダンジョン 7</a> (浜松町) LANDNAX 202x 初出展<br>
             2025年11月9日 <a href="https://tokyogamedungeon.com/" target="_blank">東京ゲームダンジョン 10</a> (浜松町) LANDNAX 1989 ＆ 202x ( <a href="https://www.4gamer.net/games/991/G999110/20251120047/" target="_blank">4Gamer</a> ) (<a href="https://x.com/takahashi_write/status/1991690216814571948" target="_blank">X</a>)<br>
             2026年4月15日 Tokyo Indies LANDNAX 1989 ＆ 202x (<a href="https://x.com/sonicdaw/status/2044433535663214943" target="_blank">X</a>) (<a href="https://x.com/owljey/status/2044412188887339400" target="_blank">X</a>)<br>
-            2026年11月8日 <a href="https://digigame-expo.org/" target="_blank">デジゲー博</a> LANDNAX 1989 ＆ 202x 出展予定
+            2026年11月8日 <a href="https://digigame-expo.org/" target="_blank">デジゲー博</a> LANDNAX 1989 ＆ 202x 出展 (<a href="https://x.com/sonicdaw/status/2119396850960892343" target="_blank">X</a>)
           </div>
         </details>
       </div>
@@ -785,7 +793,7 @@ footer {
             2024年5月4日 東京ゲームダンジョン5 出展 (浜松町)<br>
             2025年11月9日 東京ゲームダンジョン 10 出展 (浜松町) LANDNAX 1989 ＆ 202x ( <a href="https://www.4gamer.net/games/991/G999110/20251120047/" target="_blank">4Gamer</a> ) (<a href="https://x.com/takahashi_write/status/1991690216814571948" target="_blank">X</a>)<br>
             2026年4月15日 Tokyo Indies LANDNAX 1989 ＆ 202x (<a href="https://x.com/sonicdaw/status/2044433535663214943" target="_blank">X</a>) (<a href="https://x.com/owljey/status/2044412188887339400" target="_blank">X</a>)<br>
-            2026年11月8日 <a href="https://digigame-expo.org/" target="_blank">デジゲー博</a> LANDNAX 1989 ＆ 202x 出展予定
+            2026年11月8日 <a href="https://digigame-expo.org/" target="_blank">デジゲー博</a> LANDNAX 1989 ＆ 202x 出展 (<a href="https://x.com/sonicdaw/status/2119396850960892343" target="_blank">X</a>)
           </div>
         </details>
       </div>
