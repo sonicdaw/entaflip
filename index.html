@@ -145,7 +145,7 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- 共通レイアウト ---------- */
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-section { padding: 48px 0; }
+section { padding: 48px 0; scroll-margin-top: 30px; }
 .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
 .sec-head h2 {
   font-family: "Outfit", sans-serif;
@@ -201,6 +201,69 @@ section { padding: 48px 0; }
 .wn-more > summary { padding: 8px 4px; font-size: 0.86em; color: var(--ink-soft); font-weight: 500; }
 .wn-more > summary::after { color: var(--accent); }
 .wn-more .wn-list { margin-top: 4px; }
+
+/* ---------- 作品一覧 ---------- */
+.gindex {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.gcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  transition: border-color 0.2s, transform 0.1s;
+}
+.gcard:hover { border-color: var(--wc); transform: translateY(-2px); }
+.gcard-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--wc);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 4px solid var(--wc);
+}
+.gcard-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gcard-img span { font-size: 1.5em; font-weight: 700; letter-spacing: 0.12em; }
+.gcard-body { display: flex; flex-direction: column; flex: 1; padding: 10px 14px 14px; }
+.gcard-year { font-size: 0.78em; font-weight: 600; color: var(--wc); letter-spacing: 0.05em; }
+.gcard-title { font-family: "Outfit", "Zen Kaku Gothic New", sans-serif; font-size: 1.05em; line-height: 1.4; margin: 0; }
+.gcard-title a { text-decoration: none; }
+.gcard-title a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }  /* カード全体を詳細へのリンクにする */
+.gcard-title a:focus-visible { outline: none; }
+.gcard-title a:focus-visible::after { outline: 3px solid var(--wc); outline-offset: -3px; }
+.gcard-desc { font-size: 0.84em; line-height: 1.6; color: var(--ink-soft); margin: 4px 0 12px; }
+.gcard-btn {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  text-align: center;
+  text-decoration: none;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  padding: 7px 6px;
+  font-size: 0.86em;
+  font-weight: 500;
+}
+.gcard-btn.sub { background: transparent; color: var(--ink); border-color: var(--line); }
+.gcard-btn:hover { background: var(--wc); border-color: var(--wc); color: #fff; }
+.detail-head { font-size: 1.15em; margin: 56px 0 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+.detail-head + .era { margin-top: 0; }
+@media screen and (max-width: 900px) {
+  .gindex { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 /* ---------- 年代の章見出し ---------- */
 .era {
@@ -311,6 +374,25 @@ section { padding: 48px 0; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .caption { display: block; font-size: 0.8em; color: var(--ink-soft); margin: -2px 0 10px; }
 
+.yt { position: absolute; inset: 0; display: block; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt::after {
+  content: "▶";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(28, 27, 25, 0.82);
+  color: #fff;
+  font-size: 20px;
+  transition: background 0.2s;
+}
+.yt:hover::after, .yt:focus-visible::after { background: var(--wc, var(--accent)); }
+
 /* ボタンリンク */
 .btn {
   display: inline-block;
@@ -343,9 +425,14 @@ details summary {
 }
 details summary::-webkit-details-marker { display: none; }
 details summary::after { content: "＋"; float: right; color: var(--wc, var(--accent)); font-weight: 700; }
-details[open] summary::after { content: "−"; }
+details[open] > summary::after { content: "−"; }
 details .inner { padding: 4px 16px 14px; line-height: 2; border-top: 1px dashed var(--line); }
 details .note { font-size: 0.88em; color: var(--ink-soft); }
+
+/* シリーズの旧作(折りたたみ) */
+.older { margin-top: 18px; font-size: 1em; }
+.older > summary { font-size: 0.9em; }
+.older > .gen { margin: 14px 18px 18px; scroll-margin-top: 80px; }
 
 /* 1980s クロスリファレンス */
 .origin-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -411,6 +498,17 @@ footer {
   .media-list a { flex-direction: column; gap: 2px; }
   .era .decade { font-size: 1.8em; }
   .sec-head h2 { font-size: 1.5em; }
+  /* ナビ: ロゴの下に全項目を1行で並べる */
+  .nav-inner { flex-direction: column; gap: 0; padding: 6px 8px 4px; }
+  .nav-links { width: 100%; justify-content: space-between; gap: 0; }
+  .nav-links a { font-size: clamp(10px, 3.2vw, 13px); letter-spacing: 0.03em; padding: 6px 4px; }
+  .work, .older > .gen { scroll-margin-top: 84px; }
+  section { scroll-margin-top: 40px; }
+  .gindex { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gcard-body { padding: 8px 10px 10px; }
+  .gcard-title { font-size: 0.98em; }
+  .gcard-img span { font-size: 1.2em; }
+  .older > .gen { margin: 12px 10px 14px; }
 }
 </style>
 </head>
@@ -489,34 +587,34 @@ footer {
         <a class="wn-x" href="https://x.com/sonicdaw/status/2131521741185008047" target="_blank">X</a></span>
         <span class="wn-note">はじめて作ったゲーム (1985) を記憶から復元</span>
       </li>
-      <li class="wn-item">
-        <span class="wn-date">2026年12月5日</span>
-        <span class="wn-title"><a href="#dancingball">DANCING BALL</a> リメイク
-        <a class="wn-x" href="https://x.com/sonicdaw/status/2129168101220700338" target="_blank">X</a></span>
-      </li>
-      <li class="wn-item">
-        <span class="wn-date">2026年11月21日</span>
-        <span class="wn-title"><a href="#shoes">SHOES</a> 試作
-        <a class="wn-x" href="https://x.com/sonicdaw/status/2124153664344629652" target="_blank">X</a></span>
-        <span class="wn-note">高校生の時に構想していたゲームを試作</span>
-      </li>
-      <li class="wn-item">
-        <span class="wn-date">2026年11月8日</span>
-        <span class="wn-title"><a href="https://digigame-expo.org/" target="_blank">デジゲー博</a>
-        <a class="wn-x" href="https://x.com/sonicdaw/status/2119396850960892343" target="_blank">X</a></span>
-        <span class="wn-note">LANDNAX 1989 &amp; 202x を出展</span>
-      </li>
-      <li class="wn-item">
-        <span class="wn-date">2026年11月3日</span>
-        <span class="wn-title"><a href="https://www.404shibuya.tokyo/event/sgc_003/#creator-05" target="_blank">SHIBUYA GAME CROSS</a> (404 Not Found 渋谷サクラステージ4F)
-        <a class="wn-x" href="https://x.com/sonicdaw/status/2117609808627150897" target="_blank">X</a></span>
-        <span class="wn-note">Mirror Of Terror 一人モードを出展</span>
-      </li>
     </ul>
 
     <details class="wn-more">
-      <summary>過去の出展・掲載履歴 (2026年4月以前)</summary>
+      <summary>過去の履歴 (2026年12月5日以前)</summary>
       <ul class="wn-list">
+        <li class="wn-item">
+          <span class="wn-date">2026年12月5日</span>
+          <span class="wn-title"><a href="#dancingball">DANCING BALL</a> リメイク
+          <a class="wn-x" href="https://x.com/sonicdaw/status/2129168101220700338" target="_blank">X</a></span>
+        </li>
+        <li class="wn-item">
+          <span class="wn-date">2026年11月21日</span>
+          <span class="wn-title"><a href="#shoes">SHOES</a> 試作
+          <a class="wn-x" href="https://x.com/sonicdaw/status/2124153664344629652" target="_blank">X</a></span>
+          <span class="wn-note">高校生の時に構想していたゲームを試作</span>
+        </li>
+        <li class="wn-item">
+          <span class="wn-date">2026年11月8日</span>
+          <span class="wn-title"><a href="https://digigame-expo.org/" target="_blank">デジゲー博</a>
+          <a class="wn-x" href="https://x.com/sonicdaw/status/2119396850960892343" target="_blank">X</a></span>
+          <span class="wn-note">LANDNAX 1989 &amp; 202x を出展</span>
+        </li>
+        <li class="wn-item">
+          <span class="wn-date">2026年11月3日</span>
+          <span class="wn-title"><a href="https://www.404shibuya.tokyo/event/sgc_003/#creator-05" target="_blank">SHIBUYA GAME CROSS</a> (404 Not Found 渋谷サクラステージ4F)
+          <a class="wn-x" href="https://x.com/sonicdaw/status/2117609808627150897" target="_blank">X</a></span>
+          <span class="wn-note">Mirror Of Terror 一人モードを出展</span>
+        </li>
         <li class="wn-item">
           <span class="wn-date">2026年4月15日</span>
           <span class="wn-title">Tokyo Indies
@@ -658,8 +756,104 @@ footer {
 <section id="games">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="en">GAMES</h2><span class="jp">作品(年代別)</span><span class="sec-bar"></span>
+      <h2 class="en">GAMES</h2><span class="jp">作品一覧(新しい順)</span><span class="sec-bar"></span>
     </div>
+
+    <!-- 作品一覧: 新作は先頭に1件追加する -->
+    <ul class="gindex">
+      <li class="gcard" style="--wc: var(--c-tunerbird);">
+        <div class="gcard-img"><img src="https://entaflip.com/tunerbird/og.png" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">2026 —</span>
+          <h3 class="gcard-title"><a href="#tunerbird">TUNER BIRD</a></h3>
+          <p class="gcard-desc">ギターの音で鳥を飛ばす</p>
+          <a class="gcard-btn" href="https://entaflip.com/tunerbird/" target="_blank" aria-label="TUNER BIRD 遊ぶ">遊ぶ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-jumpcar);">
+        <div class="gcard-img"><img src="https://entaflip.com/jumpcar/og.png" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">1985 — 2026</span>
+          <h3 class="gcard-title"><a href="#jumpcar">JUMP CAR</a></h3>
+          <p class="gcard-desc">空跳ぶ車で太平洋横断</p>
+          <a class="gcard-btn" href="https://entaflip.com/jumpcar/" target="_blank" aria-label="JUMP CAR 遊ぶ">遊ぶ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-dancing);">
+        <div class="gcard-img"><img src="./img/dancingball.png" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">2026 —</span>
+          <h3 class="gcard-title"><a href="#dancingball">DANCING BALL</a></h3>
+          <p class="gcard-desc">DANCING BALL のリメイク</p>
+          <a class="gcard-btn" href="https://entaflip.com/dancingball/" target="_blank" aria-label="DANCING BALL 遊ぶ">遊ぶ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-shoes);">
+        <div class="gcard-img"><span class="en">SHOES</span></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">2026 —</span>
+          <h3 class="gcard-title"><a href="#shoes">SHOES</a></h3>
+          <p class="gcard-desc">高校時代に構想したゲームの試作</p>
+          <a class="gcard-btn sub" href="https://x.com/sonicdaw/status/2124153664344629652" target="_blank" aria-label="SHOES 動画 (X)">動画 (X)</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-landnax);">
+        <div class="gcard-img"><img src="https://i.ytimg.com/vi/-HKfh2Qt8r0/hqdefault.jpg" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">1989 — 202x</span>
+          <h3 class="gcard-title"><a href="#landnax">LANDNAX</a></h3>
+          <p class="gcard-desc">レトロシューティング</p>
+          <a class="gcard-btn" href="https://negi.moe/pc8001emu/?exec=landnax" target="_blank" aria-label="LANDNAX 1989年版を遊ぶ">1989年版を遊ぶ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-mirror);">
+        <div class="gcard-img"><img src="https://i.ytimg.com/vi/tqxzIUKv9A0/hqdefault.jpg" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">1987 — 2025</span>
+          <h3 class="gcard-title"><a href="#mirror">MIRROR シリーズ</a></h3>
+          <p class="gcard-desc">鏡の中の人になる体験型ゲーム</p>
+          <a class="gcard-btn sub" href="./mirrorofterror" target="_blank" aria-label="MIRROR シリーズ 作品ページ">作品ページ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-touch);">
+        <div class="gcard-img"><img src="https://i.ytimg.com/vi/y1i9YrjP3UA/hqdefault.jpg" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">1988 — 2024</span>
+          <h3 class="gcard-title"><a href="#touchbreaker">TOUCH BREAKER</a></h3>
+          <p class="gcard-desc">触って離れて壊すパズル</p>
+          <a class="gcard-btn" href="https://entaflip.com/touchbreaker2/" target="_blank" aria-label="TOUCH BREAKER 遊ぶ">遊ぶ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-karuta);">
+        <div class="gcard-img"><img src="./img/kotobadukekaruta.png" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">2021 —</span>
+          <h3 class="gcard-title"><a href="#kotobaduke">ことばづけかるた</a></h3>
+          <p class="gcard-desc">かるたのあとの「ことばづけ」</p>
+          <a class="gcard-btn" href="https://entaflip.com/kotobadukekaruta/" target="_blank" aria-label="ことばづけかるた 遊ぶ">遊ぶ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-elebeater);">
+        <div class="gcard-img"><img src="https://i.ytimg.com/vi/5ahmorvdtUo/hqdefault.jpg" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">2014 —</span>
+          <h3 class="gcard-title"><a href="#elebeater">Elebeater</a></h3>
+          <p class="gcard-desc">エレベーターの気持ちになる</p>
+          <a class="gcard-btn" href="https://elebeater.net" target="_blank" aria-label="Elebeater 遊ぶ">遊ぶ</a>
+        </div>
+      </li>
+      <li class="gcard" style="--wc: var(--c-midmaster);">
+        <div class="gcard-img"><img src="https://i.ytimg.com/vi/JiBUWqTKk1w/hqdefault.jpg" alt="" loading="lazy"></div>
+        <div class="gcard-body">
+          <span class="gcard-year en">1989</span>
+          <h3 class="gcard-title"><a href="#midmaster">MID MASTER</a></h3>
+          <p class="gcard-desc">30分間の箱庭冒険RPG</p>
+          <a class="gcard-btn" href="https://webmsx.org/?MACHINE=MSX2J&amp;DISK=https://entaflip.com/msx/midmaster.dsk" target="_blank" aria-label="MID MASTER 遊ぶ (PC)">遊ぶ (PC)</a>
+        </div>
+      </li>
+    </ul>
+
+    <h3 class="detail-head">作品の詳細(年代別)</h3>
 
     <!-- ================= 2020s ================= -->
     <div class="era">
@@ -682,7 +876,7 @@ footer {
         <p class="gen-desc">モーションシンクロゲーム。1人でエクササイズやポージングに挑戦し、お手本の動きとのシンクロで高得点を目指します。</p>
         <a href="./mirrorofterror" class="btn" target="_blank">Mirror Of Terror とは</a>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/tqxzIUKv9A0?si=sTu-3pr81NactUVO" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=tqxzIUKv9A0" data-id="tqxzIUKv9A0" target="_blank" aria-label="鏡ゲーム (1Player Mirror Of Terror) の動画を再生"><img src="https://i.ytimg.com/vi/tqxzIUKv9A0/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <details>
           <summary>出展履歴・Special Thanks</summary>
@@ -709,25 +903,27 @@ footer {
         </details>
       </div>
 
+      <details class="older">
+        <summary>これまでの作品: Mirror Of Terror 二人モード (2024) / MIRROR MAN (1987)</summary>
       <!-- 2024: 2 Players -->
-      <div class="gen">
+      <div class="gen" id="mirror-2024">
         <span class="gen-year en">2024</span><span class="gen-platform en">Browser</span>
         <h4 class="gen-title">Mirror Of Terror (2 Players)</h4>
         <p class="gen-desc">現実空間モーションシンクロゲーム。「鏡の前にいる人」と「鏡の中にいる人」に分かれて動きをシンクロさせます。TOKYO GAME SHOW 2024 Selected Indie 80 出展作品。</p>
         <a href="./mirrorofterror" class="btn" target="_blank">Mirror Of Terror とは</a>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/w_x8LpGhluc?si=vwRpShHKRGG2ajvs" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=w_x8LpGhluc" data-id="w_x8LpGhluc" target="_blank" aria-label="Mirror Of Terror (2 Players) の動画を再生"><img src="https://i.ytimg.com/vi/w_x8LpGhluc/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <span class="caption">2024年9月29日 Performed by <a href="https://www.vrmonkey.com.br/" target="_blank">VRMonkey</a> from booth A74 <a href="https://vrmonkey.com.br/projects/honeypot/" target="_blank">Honey Pot</a> (Brazil) / Tokyo Game Show 2024</span>
         <details>
           <summary>その他のプレイ動画</summary>
           <div class="inner">
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/yPTjFmNGcXE?si=9B0uc-vOYuaX1jLi" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="yt" href="https://www.youtube.com/watch?v=yPTjFmNGcXE" data-id="yPTjFmNGcXE" target="_blank" aria-label="Mirror Of Terror (2 Players) の動画を再生"><img src="https://i.ytimg.com/vi/yPTjFmNGcXE/hqdefault.jpg" alt="" loading="lazy"></a>
             </div>
             <span class="caption">2024年9月28日 Performed by らーさんず (Japan) / Tokyo Game Show 2024</span>
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/4Q7TQz8Pyzk?si=Z4lKKCmSWPwFdORu&amp;start=2126" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="yt" href="https://www.youtube.com/watch?v=4Q7TQz8Pyzk&amp;t=2126s" data-id="4Q7TQz8Pyzk" data-start="2126" target="_blank" aria-label="Mirror Of Terror (2 Players) の動画を再生"><img src="https://i.ytimg.com/vi/4Q7TQz8Pyzk/hqdefault.jpg" alt="" loading="lazy"></a>
             </div>
             <span class="caption">2024年9月11日配信 東京ゲームショウ2024 HELLO！ INDIE！～世界のインディーゲーム、TGSに大集合～ (35:26〜)</span>
           </div>
@@ -748,12 +944,12 @@ footer {
       </div>
 
       <!-- 1987: MIRROR MAN -->
-      <div class="gen">
+      <div class="gen" id="mirror-1987">
         <span class="gen-year en">1987</span><span class="gen-platform en">PC-8001</span>
         <h4 class="gen-title">MIRROR MAN <span style="font-weight:400; font-size:0.8em; color:var(--ink-soft);">— シリーズの原点</span></h4>
         <p class="gen-desc">鏡の中の人になるアクションゲーム。</p>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/ZKhKRjIBst0?si=65xl1VlwsZFb_rAO" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=ZKhKRjIBst0" data-id="ZKhKRjIBst0" target="_blank" aria-label="MIRROR MAN の動画を再生"><img src="https://i.ytimg.com/vi/ZKhKRjIBst0/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <details>
           <summary>掲載・出展履歴</summary>
@@ -763,6 +959,7 @@ footer {
           </div>
         </details>
       </div>
+      </details>
     </article>
 
     <!-- LANDNAX シリーズ (1989-) -->
@@ -778,14 +975,14 @@ footer {
         <h4 class="gen-title">LANDNAX 202x</h4>
         <p class="gen-desc">オリジナルのアイテム・オプション形式のレトロシューティングゲーム(リメイク)。</p>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/-HKfh2Qt8r0?si=hopuoZFbSPtvhJyj" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=-HKfh2Qt8r0" data-id="-HKfh2Qt8r0" target="_blank" aria-label="LANDNAX 202x の動画を再生"><img src="https://i.ytimg.com/vi/-HKfh2Qt8r0/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <span class="caption">タイトル (2025年2月16時点)</span>
         <details>
           <summary>その他の動画</summary>
           <div class="inner">
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/lmhKACx8fOo?si=Y_lfkamiRTxjnMf-" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="yt" href="https://www.youtube.com/watch?v=lmhKACx8fOo" data-id="lmhKACx8fOo" target="_blank" aria-label="LANDNAX 202x の動画を再生"><img src="https://i.ytimg.com/vi/lmhKACx8fOo/hqdefault.jpg" alt="" loading="lazy"></a>
             </div>
             <span class="caption">プレイ動画 (2025年2月16時点)</span>
           </div>
@@ -801,13 +998,15 @@ footer {
         </details>
       </div>
 
+      <details class="older">
+        <summary>これまでの作品: LANDNAX (1989) — ブラウザで遊べます</summary>
       <!-- 1989 オリジナル -->
-      <div class="gen">
+      <div class="gen" id="landnax-1989">
         <span class="gen-year en">1989</span><span class="gen-platform en">PC-8001</span>
         <h4 class="gen-title">LANDNAX <span style="font-weight:400; font-size:0.8em; color:var(--ink-soft);">— シリーズの原点</span></h4>
         <p class="gen-desc">オリジナルのアイテム・オプション形式のレトロシューティングゲーム。ブラウザ上のPC-8001エミュレータで今すぐ遊べます。</p>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/IIro12bhd-s?si=-LDVQX-J-SR-DTuQ" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=IIro12bhd-s" data-id="IIro12bhd-s" target="_blank" aria-label="LANDNAX の動画を再生"><img src="https://i.ytimg.com/vi/IIro12bhd-s/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <a href="https://negi.moe/pc8001emu/?exec=landnax" class="btn" target="_blank">Play (Browser)</a>
         <span class="caption"><a href="https://x.com/boyahina" target="_blank">@boyahina</a> さん作のPC-8001エミュレータに実行ファイルを組み込んでいただいています。 (<a href="https://x.com/sonicdaw/status/2052771196769587409" target="_blank">X</a>)</span>
@@ -815,11 +1014,11 @@ footer {
           <summary>その他の動画</summary>
           <div class="inner">
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/fJpI2ttEX8g?si=jKcF-BPC_gWm6PuQ&amp;start=2044" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="yt" href="https://www.youtube.com/watch?v=fJpI2ttEX8g&amp;t=2044s" data-id="fJpI2ttEX8g" data-start="2044" target="_blank" aria-label="LANDNAX の動画を再生"><img src="https://i.ytimg.com/vi/fJpI2ttEX8g/hqdefault.jpg" alt="" loading="lazy"></a>
             </div>
             <span class="caption">qbertgamesJPチャンネル で紹介していただきました。(34:04〜)</span>
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/hawgBlmQ_kY?si=WdCgYTo-fU3blQJs" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <a class="yt" href="https://www.youtube.com/watch?v=hawgBlmQ_kY" data-id="hawgBlmQ_kY" target="_blank" aria-label="LANDNAX の動画を再生"><img src="https://i.ytimg.com/vi/hawgBlmQ_kY/hqdefault.jpg" alt="" loading="lazy"></a>
             </div>
             <span class="caption">2024年3月30日のPC-8001mk2(レトロパソコン)の会のプレイ実況動画</span>
           </div>
@@ -837,6 +1036,7 @@ footer {
           </div>
         </details>
       </div>
+      </details>
     </article>
 
     <!-- TOUCH BREAKER シリーズ (1988-) -->
@@ -852,7 +1052,7 @@ footer {
         <h4 class="gen-title">TOUCH BREAKER</h4>
         <p class="gen-desc">バグに触って離れて駆除するシステム復旧パズル。</p>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/y1i9YrjP3UA?si=YBj-A5bGL32cOKiE" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=y1i9YrjP3UA" data-id="y1i9YrjP3UA" target="_blank" aria-label="TOUCH BREAKER の動画を再生"><img src="https://i.ytimg.com/vi/y1i9YrjP3UA/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <a href="https://entaflip.com/touchbreaker2/" class="btn" target="_blank">Play (Browser)</a>
         <details>
@@ -864,13 +1064,15 @@ footer {
         </details>
       </div>
 
+      <details class="older">
+        <summary>これまでの作品: TOUCH BREAKER (1988 / MSX) — PCのブラウザで遊べます</summary>
       <!-- 1988 MSX -->
-      <div class="gen">
+      <div class="gen" id="touchbreaker-1988">
         <span class="gen-year en">1988</span><span class="gen-platform en">MSX</span>
         <h4 class="gen-title">TOUCH BREAKER <span style="font-weight:400; font-size:0.8em; color:var(--ink-soft);">— シリーズの原点</span></h4>
         <p class="gen-desc">ブロックに触って離れて壊す能力パズル。ブラウザ上のMSXエミュレータで今すぐ遊べます。</p>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/1d1J4zmNsGM?si=PXkd-N94_a3_LhMu" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=1d1J4zmNsGM" data-id="1d1J4zmNsGM" target="_blank" aria-label="TOUCH BREAKER の動画を再生"><img src="https://i.ytimg.com/vi/1d1J4zmNsGM/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <a href="https://webmsx.org/?MACHINE=MSX1J&amp;DISK=https://entaflip.com/msx/touchbreaker.dsk" class="btn" target="_blank">Play (PC)</a>
         <a href="https://github.com/sonicdaw/touchbreaker" class="btn" target="_blank">GitHub</a>
@@ -882,6 +1084,7 @@ footer {
           </div>
         </details>
       </div>
+      </details>
     </article>
 
     <!-- ことばづけかるた (2021) -->
@@ -972,17 +1175,17 @@ footer {
         <a href="https://elebeater.net" class="btn" target="_blank">Play</a>
         <a href="https://note.com/sonicdaw/m/m23c1ef33b421" class="btn" target="_blank">note</a>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/5ahmorvdtUo?si=gaJkQIYSHwgBSXZe" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=5ahmorvdtUo" data-id="5ahmorvdtUo" target="_blank" aria-label="Elebeater の動画を再生"><img src="https://i.ytimg.com/vi/5ahmorvdtUo/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <details>
           <summary>その他の動画</summary>
           <div class="inner">
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/i3T24womY1Q?si=6aIHb4oSE8mbXQQZ&amp;start=50" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="yt" href="https://www.youtube.com/watch?v=i3T24womY1Q&amp;t=50s" data-id="i3T24womY1Q" data-start="50" target="_blank" aria-label="Elebeater の動画を再生"><img src="https://i.ytimg.com/vi/i3T24womY1Q/hqdefault.jpg" alt="" loading="lazy"></a>
             </div>
             <span class="caption">講談社 Amazing Indie Games</span>
             <div class="video">
-              <iframe src="https://www.youtube.com/embed/1awaW6KAUwE?si=dwBqZIolBdLvIOEP&amp;start=5893" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <a class="yt" href="https://www.youtube.com/watch?v=1awaW6KAUwE&amp;t=5893s" data-id="1awaW6KAUwE" data-start="5893" target="_blank" aria-label="Elebeater の動画を再生"><img src="https://i.ytimg.com/vi/1awaW6KAUwE/hqdefault.jpg" alt="" loading="lazy"></a>
             </div>
             <span class="caption">東京ゲームショウ2022 インディーゲーム 特別番組 (1:38:18〜)</span>
           </div>
@@ -1010,9 +1213,9 @@ footer {
 
     <p class="origin-note">この年代に生まれ、現代のシリーズへ続いている作品:</p>
     <div class="origin-links" style="margin-bottom: 22px;">
-      <a href="#mirror">MIRROR MAN (1987 / PC-8001) → MIRROR シリーズ</a>
-      <a href="#touchbreaker">TOUCH BREAKER (1988 / MSX) → TOUCH BREAKER シリーズ</a>
-      <a href="#landnax">LANDNAX (1989 / PC-8001) → LANDNAX シリーズ</a>
+      <a href="#mirror-1987">MIRROR MAN (1987 / PC-8001) → MIRROR シリーズ</a>
+      <a href="#touchbreaker-1988">TOUCH BREAKER (1988 / MSX) → TOUCH BREAKER シリーズ</a>
+      <a href="#landnax-1989">LANDNAX (1989 / PC-8001) → LANDNAX シリーズ</a>
     </div>
 
     <!-- MID MASTER (1989) -->
@@ -1026,7 +1229,7 @@ footer {
         <h4 class="gen-title">MID MASTER</h4>
         <p class="gen-desc">30分間の箱庭冒険RPG。</p>
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/JiBUWqTKk1w?si=sxq6V9Y7KK5kQgg7" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="yt" href="https://www.youtube.com/watch?v=JiBUWqTKk1w" data-id="JiBUWqTKk1w" target="_blank" aria-label="MID MASTER の動画を再生"><img src="https://i.ytimg.com/vi/JiBUWqTKk1w/hqdefault.jpg" alt="" loading="lazy"></a>
         </div>
         <a href="https://webmsx.org/?MACHINE=MSX2J&amp;DISK=https://entaflip.com/msx/midmaster.dsk" class="btn" target="_blank">Play (PC)</a>
         <details>
@@ -1072,7 +1275,7 @@ footer {
         <p class="work-catch">もしショパンがサブスク世代だったら</p>
       </div>
       <div class="video" style="margin-top: 14px;">
-        <iframe src="https://www.youtube.com/embed/d4RmHBbeLUA?si=78NTdlGi51IOSaTD" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <a class="yt" href="https://www.youtube.com/watch?v=d4RmHBbeLUA" data-id="d4RmHBbeLUA" target="_blank" aria-label="Another Chopin Etude OP.10 No.1 の動画を再生"><img src="https://i.ytimg.com/vi/d4RmHBbeLUA/hqdefault.jpg" alt="" loading="lazy"></a>
       </div>
     </article>
   </div>
@@ -1138,6 +1341,31 @@ footer {
 <footer>
   <p style="margin: 0;">Copyright (C) 2024-2026 Entaflip.com. All Rights Reserved.</p>
 </footer>
+
+<script>
+// サムネイルを押したら、その場で動画を再生する(JSが無効なら YouTube が開く)
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a.yt');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube.com/embed/' + a.dataset.id + '?autoplay=1' + (a.dataset.start ? '&start=' + a.dataset.start : '');
+  f.title = a.getAttribute('aria-label').replace('を再生', '');
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  a.replaceWith(f);
+  f.focus();
+});
+// 折りたたみの中へのリンクなら、開いてから移動する
+function openTarget() {
+  var t = location.hash && document.getElementById(location.hash.slice(1));
+  var d = t && t.closest('details');
+  if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+}
+window.addEventListener('hashchange', openTarget);
+openTarget();
+</script>
 
 </body>
 </html>
