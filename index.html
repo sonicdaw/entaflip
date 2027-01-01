@@ -432,7 +432,8 @@ details .note { font-size: 0.88em; color: var(--ink-soft); }
 /* シリーズの旧作(折りたたみ) */
 .older { margin-top: 18px; font-size: 1em; }
 .older > summary { font-size: 0.9em; }
-.older > .gen { margin: 14px 18px 18px; scroll-margin-top: 80px; }
+.older > .gen { margin: 14px 18px 18px; }
+.gen { scroll-margin-top: 80px; }
 
 /* 1980s クロスリファレンス */
 .origin-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -502,7 +503,7 @@ footer {
   .nav-inner { flex-direction: column; gap: 0; padding: 6px 8px 4px; }
   .nav-links { width: 100%; justify-content: space-between; gap: 0; }
   .nav-links a { font-size: clamp(10px, 3.2vw, 13px); letter-spacing: 0.03em; padding: 6px 4px; }
-  .work, .older > .gen { scroll-margin-top: 84px; }
+  .work, .gen { scroll-margin-top: 84px; }
   section { scroll-margin-top: 40px; }
   .gindex { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .gcard-body { padding: 8px 10px 10px; }
@@ -782,9 +783,9 @@ footer {
       <li class="gcard" style="--wc: var(--c-dancing);">
         <div class="gcard-img"><img src="./img/dancingball.png" alt="" loading="lazy"></div>
         <div class="gcard-body">
-          <span class="gcard-year en">2026 —</span>
+          <span class="gcard-year en">1987 — 2026</span>
           <h3 class="gcard-title"><a href="#dancingball">DANCING BALL</a></h3>
-          <p class="gcard-desc">DANCING BALL のリメイク</p>
+          <p class="gcard-desc">全部消せばクリアのパズル</p>
           <a class="gcard-btn" href="https://entaflip.com/dancingball/" target="_blank" aria-label="DANCING BALL 遊ぶ">遊ぶ</a>
         </div>
       </li>
@@ -1126,17 +1127,30 @@ footer {
       </div>
     </article>
 
-    <!-- DANCING BALL (2026 リメイク) -->
+    <!-- DANCING BALL (1987-) -->
     <article class="work" id="dancingball" style="--wc: var(--c-dancing);">
       <div class="work-head">
-        <h3 class="work-title">DANCING BALL<span class="work-range en">2026 —</span></h3>
-        <p class="work-catch">DANCING BALL のリメイク。</p>
+        <h3 class="work-title">DANCING BALL<span class="work-range en">1987 — 2026</span></h3>
+        <p class="work-catch">ブロックを全部消せばクリアのパズルゲーム。1987年のPC-8001版を、2026年に復元・リメイク。</p>
       </div>
       <div class="gen">
         <span class="gen-year en">2026</span><span class="gen-platform">リメイク</span>
-        <h4 class="gen-title">DANCING BALL</h4>
+        <h4 class="gen-title">DANCING BALL <span style="font-weight:400; font-size:0.8em; color:var(--ink-soft);">— リメイク版</span></h4>
+        <p class="gen-desc">当時は作りきれなかった部分を補完して、遊べるようにしました。</p>
         <a href="https://entaflip.com/dancingball/" class="btn" target="_blank">Play (Browser)</a>
         <a href="https://x.com/sonicdaw/status/2129168101220700338" class="btn" target="_blank">X</a>
+      </div>
+      <div class="gen" id="dancingball-1987">
+        <span class="gen-year en">1987</span><span class="gen-platform en">PC-8001</span>
+        <h4 class="gen-title">DANCING BALL <span style="font-weight:400; font-size:0.8em; color:var(--ink-soft);">— オリジナル版</span></h4>
+        <p class="gen-desc">「マイコンBASIC Magazine」本誌に初めて掲載された作品。ブラウザ移植版で遊べます。</p>
+        <a href="https://entaflip.com/dancingball/original.html" class="btn" target="_blank">Play (Browser)</a>
+        <details>
+          <summary>掲載履歴</summary>
+          <div class="inner">
+            「マイコンBASIC Magazine」掲載 , 電波新聞社 (1987年9月号)
+          </div>
+        </details>
       </div>
     </article>
 
@@ -1214,6 +1228,7 @@ footer {
     <p class="origin-note">この年代に生まれ、現代のシリーズへ続いている作品:</p>
     <div class="origin-links" style="margin-bottom: 22px;">
       <a href="#mirror-1987">MIRROR MAN (1987 / PC-8001) → MIRROR シリーズ</a>
+      <a href="#dancingball-1987">DANCING BALL (1987 / PC-8001) → DANCING BALL</a>
       <a href="#touchbreaker-1988">TOUCH BREAKER (1988 / MSX) → TOUCH BREAKER シリーズ</a>
       <a href="#landnax-1989">LANDNAX (1989 / PC-8001) → LANDNAX シリーズ</a>
     </div>
